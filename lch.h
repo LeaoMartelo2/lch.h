@@ -250,7 +250,8 @@ LCH_API const char *lch_bool_to_str_ex_opt(bool value, lch__bool_opts opt);
 
 #endif /* LCH_H */
 
-#ifdef LCH_IMPLEMENTATION
+#if defined(LCH_IMPLEMENTATION) && !defined(LCH_IMPLEMENTATION_GUARD)
+#define LCH_IMPLEMENTATION_GUARD
 
 LCH_API const char *lch_textformat(const char *fmt, ...) {
     static char buffers[LCH_MAX_TF_BUF][LCH_TB_LEN];
@@ -446,4 +447,3 @@ LCH_API const char *lch_bool_to_str_ex_opt(bool value, lch__bool_opts opt) {
 }
 
 #endif /* LCH_IMPLEMENTATION */
-
